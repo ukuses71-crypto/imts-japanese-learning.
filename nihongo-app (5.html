@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nihongo — Learn Japanese Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=DM+Mono:wght@300;400&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1412;--paper:#f7f3ee;--accent:#c0392b;--gold:#b8860b;
+  --muted:#8a7f78;--surface:#ede8e2;--border:rgba(26,20,18,0.12);
+  --success:#2e7d32;--radius:4px;--blue:#1565c0;--purple:#6a1b9a;
+  --orange:#e65100;--teal:#00695c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Mono',monospace;background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a1412' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.app{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 80px}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px;border-bottom:1px solid var(--border);margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.logo{display:flex;align-items:baseline;gap:12px}
+.logo-kanji{font-family:'Shippori Mincho',serif;font-size:34px;color:var(--accent);line-height:1}
+.logo-name{font-family:'DM Mono',monospace;font-size:17px;letter-spacing:0.12em}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-top:2px}
+.header-stats{display:flex;gap:18px;align-items:center}
+.hstat-num{font-family:'Shippori Mincho',serif;font-size:20px;line-height:1}
+.hstat-label{font-size:9px;color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;margin-top:2px}
+.free-tag{background:var(--accent);color:#fff;padding:5px 12px;font-size:11px;border-radius:var(--radius)}
+
+/* NAV */
+nav{display:flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:3px;margin-bottom:28px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex-shrink:0;padding:8px 14px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:calc(var(--radius) - 1px);transition:all 0.18s;white-space:nowrap}
+nav button:hover{color:var(--ink);background:rgba(26,20,18,0.06)}
+nav button.active{background:var(--ink);color:var(--paper)}
+
+/* SCREEN */
+.screen{display:none;animation:fadeUp 0.22s ease}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION TITLE */
+.sec-title{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* NOTE */
+.note{padding:13px 16px;background:var(--surface);border-left:2px solid var(--gold);border-radius:0 var(--radius) var(--radius) 0;font-size:12px;color:var(--muted);line-height:1.6;margin-top:16px}
+
+/* ---- HOME ---- */
+.home-hero{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
+.hero-card{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:26px 22px;position:relative;overflow:hidden}
+.hero-card::before{content:attr(data-k);position:absolute;right:-8px;top:-8px;font-family:'Shippori Mincho',serif;font-size:110px;opacity:0.07;line-height:1;pointer-events:none}
+.hero-label{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.45;margin-bottom:8px}
+.hero-num{font-family:'Shippori Mincho',serif;font-size:44px;line-height:1}
+.hero-desc{font-size:10px;opacity:0.55;margin-top:5px}
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.prog-label{font-size:12px;min-width:95px}
+.prog-track{flex:1;height:4px;background:var(--surface);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.6s ease}
+.prog-pct{font-size:10px;color:var(--muted);min-width:32px;text-align:right}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.lesson-card{border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all 0.18s;background:var(--paper);position:relative;overflow:hidden}
+.lesson-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.lesson-card::after{content:attr(data-jp);position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:'Shippori Mincho',serif;font-size:38px;opacity:0.07;pointer-events:none}
+.lesson-tag{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.lesson-name{font-size:14px;color:var(--ink);margin-bottom:3px}
+.lesson-desc{font-size:11px;color:var(--muted)}
+
+/* ---- CHAR GRID ---- */
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin-top:14px}
+.char-tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all 0.15s;background:var(--paper);gap:3px}
+.char-tile:hover{border-color:var(--accent);background:#fff}
+.char-tile.mastered{background:var(--ink);border-color:var(--ink)}
+.char-tile.mastered .cjp{color:var(--paper)}
+.char-tile.mastered .crom{color:rgba(247,243,238,0.45)}
+.cjp{font-family:'Shippori Mincho',serif;font-size:24px;color:var(--ink);line-height:1}
+.crom{font-size:10px;color:var(--muted)}
+.detail-panel{display:none;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:30px;margin-bottom:18px;text-align:center;position:relative;animation:fadeUp 0.2s ease}
+.detail-panel.open{display:block}
+.det-char{font-family:'Shippori Mincho',serif;font-size:96px;line-height:1;margin-bottom:10px}
+.det-rom{font-size:26px;letter-spacing:0.1em;color:var(--accent);margin-bottom:6px}
+.det-tip{font-size:11px;opacity:0.45;max-width:280px;margin:0 auto 18px}
+.det-close{position:absolute;top:14px;right:14px;background:rgba(247,243,238,0.1);border:none;color:var(--paper);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+.det-close:hover{background:rgba(247,243,238,0.2)}
+
+/* ---- KANJI LEVELS ---- */
+.level-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.level-tab{padding:6px 16px;border:1px solid var(--border);border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;color:var(--muted);transition:all 0.15s;letter-spacing:0.05em}
+.level-tab:hover{border-color:var(--ink)}
+.level-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.level-tab[data-lv="N5"].active{background:#1565c0;border-color:#1565c0}
+.level-tab[data-lv="N4"].active{background:#2e7d32;border-color:#2e7d32}
+.level-tab[data-lv="N3"].active{background:#b8860b;border-color:#b8860b}
+.level-tab[data-lv="N2"].active{background:#6a1b9a;border-color:#6a1b9a}
+.level-tab[data-lv="N1"].active{background:#c0392b;border-color:#c0392b}
+.kanji-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.kanji-card{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--border);border-radius:var(--radius);padding:12px 10px 9px;cursor:pointer;background:var(--paper);transition:all 0.15s;min-width:76px;text-align:center}
+.kanji-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.kanji-card.viewed{border-color:currentColor}
+.kc-n5{--lc:#1565c0}.kc-n4{--lc:#2e7d32}.kc-n3{--lc:#b8860b}.kc-n2{--lc:#6a1b9a}.kc-n1{--lc:#c0392b}
+.kanji-card.viewed{border-color:var(--lc,var(--accent));background:#fafafa}
+.k-char{font-family:'Shippori Mincho',serif;font-size:28px;color:var(--ink);margin-bottom:3px}
+.k-on{font-size:9px;color:var(--accent)}
+.k-kun{font-size:9px;color:var(--muted)}
+.k-meaning{font-size:10px;color:var(--ink);margin-top:2px}
+.kanji-detail-modal{display:none;position:fixed;inset:0;background:rgba(26,20,18,0.6);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.kanji-detail-modal.open{display:flex}
+.kdm-inner{background:var(--paper);border-radius:6px;padding:32px;max-width:400px;width:100%;position:relative;animation:fadeUp 0.2s ease}
+.kdm-char{font-family:'Shippori Mincho',serif;font-size:80px;text-align:center;margin-bottom:8px;line-height:1}
+.kdm-meaning{text-align:center;font-size:18px;margin-bottom:16px;color:var(--ink)}
+.kdm-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px}
+.kdm-row:last-of-type{border:none}
+.kdm-label{color:var(--muted)}
+.kdm-val{color:var(--ink);font-family:'Shippori Mincho',serif;font-size:14px}
+.kdm-close{position:absolute;top:12px;right:12px;background:var(--surface);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center}
+.speak-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-family:'DM Mono',monospace;font-size:12px;margin-top:14px;transition:all 0.15s}
+.speak-btn:hover{background:#a93226}
+.speak-btn:active{transform:scale(0.97)}
+
+/* ---- KANJI PRACTICE ---- */
+.practice-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.prac-mode-btn{padding:7px 14px;border:1px solid var(--border);border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;color:var(--muted);transition:all 0.15s}
+.prac-mode-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.practice-card{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:0;margin-bottom:16px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform 0.15s}
+.practice-card:hover{transform:scale(1.01)}
+.practice-card .pc-question{font-family:'Shippori Mincho',serif;font-size:88px;line-height:1;margin-bottom:8px;transition:opacity 0.2s}
+.practice-card .pc-hint{font-size:11px;opacity:0.4;letter-spacing:0.15em;text-transform:uppercase}
+.practice-card .pc-reveal{font-size:26px;letter-spacing:0.08em;color:var(--accent);margin-top:10px;opacity:0;transition:opacity 0.3s;font-family:'Shippori Mincho',serif}
+.practice-card .pc-reveal.show{opacity:1}
+.practice-card .pc-extra{font-size:12px;opacity:0.5;margin-top:6px;opacity:0;transition:opacity 0.3s}
+.practice-card .pc-extra.show{opacity:0.5}
+.practice-card .pc-level-badge{position:absolute;top:14px;right:14px;font-size:10px;padding:3px 8px;border-radius:2px;letter-spacing:0.1em}
+.prac-btns{display:flex;gap:10px;justify-content:center}
+.prac-btn{padding:11px 24px;border-radius:var(--radius);font-family:'DM Mono',monospace;font-size:13px;cursor:pointer;border:1px solid transparent;transition:all 0.15s;letter-spacing:0.04em}
+.prac-btn-good{background:#e8f5e9;border-color:#81c784;color:#2e7d32}
+.prac-btn-good:hover{background:#c8e6c9}
+.prac-btn-hard{background:#ffebee;border-color:#e57373;color:#c62828}
+.prac-btn-hard:hover{background:#ffcdd2}
+.prac-btn-skip{background:var(--surface);border-color:var(--border);color:var(--muted)}
+.prac-btn-skip:hover{border-color:var(--ink);color:var(--ink)}
+.prac-stats-row{display:flex;gap:16px;justify-content:center;margin-top:14px;font-size:12px;color:var(--muted)}
+.prac-stats-row span{color:var(--ink)}
+.prac-level-select{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.prac-lv-btn{padding:5px 12px;border:1px solid var(--border);border-radius:20px;font-family:'DM Mono',monospace;font-size:10px;cursor:pointer;color:var(--muted);transition:all 0.15s;letter-spacing:0.04em}
+.prac-lv-btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.write-pad-area{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:16px}
+.write-target{font-family:'Shippori Mincho',serif;font-size:72px;color:var(--ink);margin-bottom:4px;line-height:1}
+.write-target-rom{font-size:13px;color:var(--muted);margin-bottom:6px}
+canvas#writeCanvas{border:1.5px solid var(--border);border-radius:var(--radius);cursor:crosshair;background:#fff;touch-action:none}
+.write-actions{display:flex;gap:8px}
+
+/* ---- QUIZ ---- */
+.quiz-mode-toggle{display:flex;gap:6px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.mode-btn{padding:6px 14px;border:1px solid var(--border);border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;color:var(--muted);transition:all 0.15s}
+.mode-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.quiz-wrapper{max-width:520px;margin:0 auto}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.q-prog-track{flex:1;height:3px;background:var(--surface);border-radius:2px;overflow:hidden;margin:0 14px}
+.q-prog-fill{height:100%;background:var(--accent);transition:width 0.4s}
+.quiz-card{border:1px solid var(--border);border-radius:var(--radius);padding:44px 28px 32px;text-align:center;margin-bottom:18px;background:var(--paper);position:relative}
+.q-mode-lbl{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.q-char{font-family:'Shippori Mincho',serif;font-size:90px;line-height:1;margin-bottom:6px}
+.q-char.flip{animation:flip 0.15s ease}
+@keyframes flip{0%{transform:scale(1)}50%{transform:scale(0.82);opacity:0.5}100%{transform:scale(1)}}
+.q-hint{font-size:11px;color:var(--muted)}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.quiz-opt{padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);font-family:'DM Mono',monospace;font-size:14px;cursor:pointer;transition:all 0.15s;letter-spacing:0.04em}
+.quiz-opt:hover{border-color:var(--ink);background:var(--surface)}
+.quiz-opt.correct{background:#e8f5e9;border-color:#81c784;color:#2e7d32}
+.quiz-opt.wrong{background:#ffebee;border-color:#e57373;color:#c62828}
+.quiz-result{display:none;text-align:center;padding:44px 0;animation:fadeUp 0.3s ease}
+.quiz-result.show{display:block}
+.result-char{font-family:'Shippori Mincho',serif;font-size:64px;color:var(--accent);margin-bottom:8px}
+
+/* ---- PHRASES ---- */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.filter-btn{padding:5px 12px;border:1px solid var(--border);border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;background:transparent;color:var(--muted);cursor:pointer;transition:all 0.15s}
+.filter-btn:hover,.filter-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.phrase-list{display:flex;flex-direction:column;gap:7px}
+.phrase-item{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);cursor:pointer;transition:all 0.15s}
+.phrase-item:hover{border-color:var(--ink)}
+.phrase-jp{font-family:'Shippori Mincho',serif;font-size:19px}
+.phrase-kana{font-size:11px;color:var(--muted);margin-top:2px}
+.phrase-en{font-size:12px}
+.phrase-en.hidden{filter:blur(5px);transition:filter 0.2s}
+.phrase-item:hover .phrase-en.hidden,.phrase-item.revealed .phrase-en.hidden{filter:blur(0)}
+.phrase-tag{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 7px;border-radius:2px;white-space:nowrap}
+.tg{background:#e3f2fd;color:#0d47a1}.tt{background:#f3e5f5;color:#4a148c}.tf{background:#fff3e0;color:#e65100}.ts{background:#e8f5e9;color:#1b5e20}.tq{background:#fce4ec;color:#880e4f}
+
+/* ---- NUMBERS ---- */
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:7px;margin-bottom:28px}
+.num-card{border:1px solid var(--border);border-radius:var(--radius);padding:13px 10px;text-align:center;background:var(--paper)}
+.num-kanji{font-family:'Shippori Mincho',serif;font-size:26px;color:var(--ink);margin-bottom:3px}
+.num-n{font-size:9px;color:var(--muted)}
+.num-rom{font-size:10px;color:var(--accent)}
+.num-hira{font-size:11px;color:var(--ink);margin-top:2px}
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.day-card{border:1px solid var(--border);border-radius:var(--radius);padding:11px 5px;text-align:center;background:var(--paper)}
+.day-kanji{font-family:'Shippori Mincho',serif;font-size:15px;margin-bottom:3px}
+.day-rom{font-size:9px;color:var(--accent)}
+.day-en{font-size:9px;color:var(--muted)}
+
+/* ---- PRONUNCIATION BOT ---- */
+.bot-wrap{max-width:640px;margin:0 auto}
+.bot-intro{background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:22px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+.bot-intro::before{content:'発音';position:absolute;right:-8px;top:-8px;font-family:'Shippori Mincho',serif;font-size:100px;opacity:0.06;line-height:1}
+.bot-intro h3{font-family:'Shippori Mincho',serif;font-size:22px;margin-bottom:6px}
+.bot-intro p{font-size:12px;opacity:0.6;line-height:1.6}
+.bot-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.quick-btn{padding:7px 13px;border:1px solid var(--border);border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;background:var(--paper);color:var(--ink);transition:all 0.15s}
+.quick-btn:hover{border-color:var(--accent);color:var(--accent)}
+.quick-btn .qj{font-family:'Shippori Mincho',serif;font-size:14px;margin-right:4px}
+.chat-window{border:1px solid var(--border);border-radius:var(--radius);background:#fff;height:380px;overflow-y:auto;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.chat-msg{max-width:80%;animation:fadeUp 0.2s ease}
+.chat-msg.bot{align-self:flex-start}
+.chat-msg.user{align-self:flex-end}
+.msg-bubble{padding:12px 16px;border-radius:var(--radius);font-size:13px;line-height:1.6}
+.bot .msg-bubble{background:var(--surface);color:var(--ink)}
+.user .msg-bubble{background:var(--ink);color:var(--paper)}
+.msg-jp{font-family:'Shippori Mincho',serif;font-size:22px;display:block;margin-bottom:4px}
+.msg-kana{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+.msg-en{font-size:12px;color:var(--ink)}
+.play-word-btn{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;font-family:'DM Mono',monospace;font-size:11px;transition:all 0.15s}
+.play-word-btn:hover{background:#a93226}
+.mic-area{display:flex;gap:8px;align-items:center}
+.chat-input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius);font-family:'DM Mono',monospace;font-size:13px;background:var(--paper);color:var(--ink);outline:none;transition:border-color 0.15s}
+.chat-input:focus{border-color:var(--ink)}
+.send-btn{padding:10px 18px;background:var(--ink);color:var(--paper);border:none;border-radius:var(--radius);cursor:pointer;font-family:'DM Mono',monospace;font-size:12px;transition:all 0.15s;white-space:nowrap}
+.send-btn:hover{background:#333}
+.mic-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--paper);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0}
+.mic-btn.listening{background:var(--accent);border-color:var(--accent);animation:pulse 1s infinite}
+.mic-btn:hover{border-color:var(--ink)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.listen-area{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-top:14px;background:var(--surface)}
+.listen-title{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.listen-word{font-family:'Shippori Mincho',serif;font-size:48px;text-align:center;margin-bottom:4px}
+.listen-rom{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+.listen-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.listen-btn{padding:9px 18px;border-radius:var(--radius);font-family:'DM Mono',monospace;font-size:12px;cursor:pointer;border:1px solid transparent;transition:all 0.15s}
+.lb-play{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lb-play:hover{background:#a93226}
+.lb-listen{background:var(--surface);border-color:var(--border);color:var(--ink)}
+.lb-listen:hover,.lb-listen.listening{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.feedback-bar{margin-top:10px;padding:9px 12px;border-radius:var(--radius);font-size:12px;text-align:center;min-height:36px}
+.fb-good{background:#e8f5e9;color:#2e7d32}
+.fb-ok{background:#fff3e0;color:#e65100}
+.fb-bad{background:#ffebee;color:#c62828}
+.fb-neutral{background:var(--surface);color:var(--muted)}
+
+/* BTN */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--radius);font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.05em;cursor:pointer;transition:all 0.15s;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{background:#a93226}
+.btn-outline{background:transparent;border-color:var(--border);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink)}
+
+@media(max-width:600px){
+  .home-hero{grid-template-columns:1fr}
+  .phrase-item{grid-template-columns:1fr;gap:6px}
+  .days-grid{grid-template-columns:repeat(4,1fr)}
+  .header-stats{display:none}
+  .quiz-opts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">
+    <div class="logo-kanji">日本語</div>
+    <div>
+      <div class="logo-name">NIHONGO</div>
+      <div class="logo-sub">Learn Japanese · Free</div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="hstat">
+      <div class="hstat-num" id="h-learned">0</div>
+      <div class="hstat-label">Mastered</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num" id="h-acc">—</div>
+      <div class="hstat-label">Accuracy</div>
+    </div>
+    <div class="free-tag">Free Forever</div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="S('home')">Home</button>
+  <button onclick="S('hiragana')">Hiragana</button>
+  <button onclick="S('katakana')">Katakana</button>
+  <button onclick="S('kanji')">Kanji</button>
+  <button onclick="S('practice')">Practice</button>
+  <button onclick="S('quiz')">Quiz</button>
+  <button onclick="S('phrases')">Phrases</button>
+  <button onclick="S('numbers')">Numbers</button>
+  <button onclick="S('bot')">🔊 Pronounce</button>
+</nav>
+
+<!-- ======== HOME ======== -->
+<div id="screen-home" class="screen active">
+  <div class="home-hero">
+    <div class="hero-card" data-k="あ">
+      <div class="hero-label">Total mastered</div>
+      <div class="hero-num" id="stat-mastered">0</div>
+      <div class="hero-desc">across all levels</div>
+    </div>
+    <div class="hero-card" data-k="字">
+      <div class="hero-label">Quiz accuracy</div>
+      <div class="hero-num" id="stat-acc">—</div>
+      <div class="hero-desc" id="stat-quizzed">No quizzes yet</div>
+    </div>
+  </div>
+  <div style="margin-bottom:28px">
+    <div class="sec-title">Progress</div>
+    <div class="prog-row"><div class="prog-label">Hiragana</div><div class="prog-track"><div class="prog-fill" id="pg-hira" style="width:0%"></div></div><div class="prog-pct" id="pg-hira-p">0%</div></div>
+    <div class="prog-row"><div class="prog-label">Katakana</div><div class="prog-track"><div class="prog-fill" id="pg-kata" style="width:0%"></div></div><div class="prog-pct" id="pg-kata-p">0%</div></div>
+    <div class="prog-row"><div class="prog-label">Kanji N5</div><div class="prog-track"><div class="prog-fill" id="pg-n5" style="width:0%"></div></div><div class="prog-pct" id="pg-n5-p">0%</div></div>
+    <div class="prog-row"><div class="prog-label">Kanji N4</div><div class="prog-track"><div class="prog-fill" id="pg-n4" style="width:0%"></div></div><div class="prog-pct" id="pg-n4-p">0%</div></div>
+    <div class="prog-row"><div class="prog-label">Kanji N3-N1</div><div class="prog-track"><div class="prog-fill" id="pg-adv" style="width:0%"></div></div><div class="prog-pct" id="pg-adv-p">0%</div></div>
+  </div>
+  <div class="sec-title">Lessons</div>
+  <div class="lesson-grid">
+    <div class="lesson-card" data-jp="あ" onclick="S('hiragana')"><div class="lesson-tag">Script · 46 chars</div><div class="lesson-name">Hiragana</div><div class="lesson-desc">Start here — reading foundation</div></div>
+    <div class="lesson-card" data-jp="ア" onclick="S('katakana')"><div class="lesson-tag">Script · 46 chars</div><div class="lesson-name">Katakana</div><div class="lesson-desc">Foreign words & loanwords</div></div>
+    <div class="lesson-card" data-jp="漢" onclick="S('kanji')"><div class="lesson-tag">Kanji · N5 → N1</div><div class="lesson-name">Kanji Levels</div><div class="lesson-desc">200+ kanji across 5 JLPT levels</div></div>
+    <div class="lesson-card" data-jp="練" onclick="S('practice')"><div class="lesson-tag">Practice · Flashcards</div><div class="lesson-name">Kanji Practice</div><div class="lesson-desc">Flip cards, writing pad & self-score</div></div>
+    <div class="lesson-card" data-jp="発" onclick="S('bot')"><div class="lesson-tag">Speech · AI bot</div><div class="lesson-name">Pronunciation</div><div class="lesson-desc">Hear words & get feedback</div></div>
+    <div class="lesson-card" data-jp="試" onclick="S('quiz')"><div class="lesson-tag">Test · Mixed</div><div class="lesson-name">Quiz</div><div class="lesson-desc">Multiple-choice across all sets</div></div>
+  </div>
+  <div class="note">Suggested path: <strong>Hiragana</strong> → <strong>Katakana</strong> → <strong>Quiz</strong> → <strong>Kanji N5</strong> → <strong>Practice</strong> → <strong>Pronunciation Bot</strong> → advance to N4–N1.</div>
+</div>
+
+<!-- ======== HIRAGANA ======== -->
+<div id="screen-hiragana" class="screen">
+  <div class="detail-panel" id="hira-det">
+    <button class="det-close" onclick="closeDet('hira-det')">✕</button>
+    <div class="det-char" id="hd-char">あ</div>
+    <div class="det-rom" id="hd-rom">a</div>
+    <div class="det-tip" id="hd-tip">Tap Mark to track progress</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="markChar('hira',curHira)">Mark mastered</button>
+      <button class="speak-btn" onclick="speakText(document.getElementById('hd-char').textContent)">▶ Hear it</button>
+    </div>
+  </div>
+  <div class="sec-title">Hiragana — 46 characters</div>
+  <div class="char-grid" id="hira-grid"></div>
+  <div class="note">Tap any character to study · dark tile = mastered</div>
+</div>
+
+<!-- ======== KATAKANA ======== -->
+<div id="screen-katakana" class="screen">
+  <div class="detail-panel" id="kata-det">
+    <button class="det-close" onclick="closeDet('kata-det')">✕</button>
+    <div class="det-char" id="kd-char">ア</div>
+    <div class="det-rom" id="kd-rom">a</div>
+    <div class="det-tip">Used for foreign loanwords & emphasis</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="markChar('kata',curKata)">Mark mastered</button>
+      <button class="speak-btn" onclick="speakText(document.getElementById('kd-char').textContent)">▶ Hear it</button>
+    </div>
+  </div>
+  <div class="sec-title">Katakana — 46 characters</div>
+  <div class="char-grid" id="kata-grid"></div>
+  <div class="note">Tap any character to study · dark tile = mastered</div>
+</div>
+
+<!-- ======== KANJI ======== -->
+<div id="screen-kanji" class="screen">
+  <div class="level-tabs" id="level-tabs">
+    <button class="level-tab active" data-lv="N5" onclick="showKanjiLevel('N5',this)">N5 — Beginner</button>
+    <button class="level-tab" data-lv="N4" onclick="showKanjiLevel('N4',this)">N4 — Elementary</button>
+    <button class="level-tab" data-lv="N3" onclick="showKanjiLevel('N3',this)">N3 — Intermediate</button>
+    <button class="level-tab" data-lv="N2" onclick="showKanjiLevel('N2',this)">N2 — Upper-Int</button>
+    <button class="level-tab" data-lv="N1" onclick="showKanjiLevel('N1',this)">N1 — Advanced</button>
+  </div>
+  <div id="kanji-level-info" style="font-size:11px;color:var(--muted);margin-bottom:14px"></div>
+  <div class="kanji-grid" id="kanji-grid"></div>
+  <div class="note">Tap any kanji for full detail · on-yomi in red · kun-yomi in grey</div>
+</div>
+
+<!-- Kanji detail modal -->
+<div class="kanji-detail-modal" id="kdm" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="kdm-inner">
+    <button class="kdm-close" onclick="document.getElementById('kdm').classList.remove('open')">✕</button>
+    <div class="kdm-char" id="kdm-char"></div>
+    <div class="kdm-meaning" id="kdm-meaning"></div>
+    <div class="kdm-row"><span class="kdm-label">On-yomi</span><span class="kdm-val" id="kdm-on"></span></div>
+    <div class="kdm-row"><span class="kdm-label">Kun-yomi</span><span class="kdm-val" id="kdm-kun"></span></div>
+    <div class="kdm-row"><span class="kdm-label">Level</span><span class="kdm-val" id="kdm-lv"></span></div>
+    <div class="kdm-row"><span class="kdm-label">Example</span><span class="kdm-val" id="kdm-ex"></span></div>
+    <div style="text-align:center">
+      <button class="speak-btn" onclick="speakText(document.getElementById('kdm-char').textContent)">▶ Hear pronunciation</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== PRACTICE ======== -->
+<div id="screen-practice" class="screen">
+  <div class="practice-controls">
+    <div style="font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-right:4px">Mode:</div>
+    <button class="prac-mode-btn active" onclick="setPracMode('flash',this)">Flashcard</button>
+    <button class="prac-mode-btn" onclick="setPracMode('write',this)">Writing pad</button>
+  </div>
+  <div class="prac-level-select" id="prac-lv-sel">
+    <div style="font-size:11px;color:var(--muted);margin-right:4px;letter-spacing:0.1em;text-transform:uppercase;align-self:center">Levels:</div>
+    <button class="prac-lv-btn on" data-lv="N5" onclick="togglePracLv('N5',this)">N5</button>
+    <button class="prac-lv-btn" data-lv="N4" onclick="togglePracLv('N4',this)">N4</button>
+    <button class="prac-lv-btn" data-lv="N3" onclick="togglePracLv('N3',this)">N3</button>
+    <button class="prac-lv-btn" data-lv="N2" onclick="togglePracLv('N2',this)">N2</button>
+    <button class="prac-lv-btn" data-lv="N1" onclick="togglePracLv('N1',this)">N1</button>
+  </div>
+
+  <!-- Flashcard mode -->
+  <div id="prac-flash">
+    <div class="practice-card" id="prac-card" onclick="revealCard()">
+      <span class="pc-level-badge" id="pc-badge" style="background:var(--surface);color:var(--muted)">N5</span>
+      <div class="pc-question" id="pc-q">日</div>
+      <div class="pc-hint" id="pc-hint">Tap to reveal</div>
+      <div class="pc-reveal" id="pc-rev"></div>
+      <div class="pc-extra" id="pc-ext"></div>
+    </div>
+    <div class="prac-btns" id="prac-btns" style="display:none">
+      <button class="prac-btn prac-btn-hard" onclick="gradePrac('hard')">✗ Hard</button>
+      <button class="prac-btn prac-btn-skip" onclick="gradePrac('skip')">→ Skip</button>
+      <button class="prac-btn prac-btn-good" onclick="gradePrac('good')">✓ Got it</button>
+    </div>
+    <div class="prac-stats-row">
+      <span>Card <span id="prac-idx">1</span> / <span id="prac-total">0</span></span>
+      <span>✓ <span id="prac-good">0</span></span>
+      <span>✗ <span id="prac-hard">0</span></span>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+      <button class="btn btn-outline" onclick="shufflePrac()">Shuffle</button>
+      <button class="btn btn-primary" onclick="speakText(currentPracCard&&currentPracCard[0])">▶ Hear</button>
+    </div>
+  </div>
+
+  <!-- Writing pad mode -->
+  <div id="prac-write" style="display:none">
+    <div class="write-pad-area">
+      <div class="write-target" id="write-target">日</div>
+      <div class="write-target-rom" id="write-rom">nichi · sun/day</div>
+      <canvas id="writeCanvas" width="300" height="220"></canvas>
+      <div class="write-actions">
+        <button class="btn btn-outline" onclick="clearCanvas()">Clear</button>
+        <button class="btn btn-primary" onclick="nextWriteCard()">Next →</button>
+        <button class="btn btn-primary" onclick="speakText(document.getElementById('write-target').textContent)">▶ Hear</button>
+      </div>
+    </div>
+    <div class="note">Practice writing the kanji shown above · tap Hear to check pronunciation</div>
+  </div>
+</div>
+
+<!-- ======== QUIZ ======== -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-wrapper">
+    <div class="quiz-mode-toggle">
+      <button class="mode-btn active" onclick="setQuizMode('hira')">Hiragana</button>
+      <button class="mode-btn" onclick="setQuizMode('kata')">Katakana</button>
+      <button class="mode-btn" onclick="setQuizMode('mixed')">Mixed</button>
+      <button class="mode-btn" onclick="setQuizMode('kanji')">Kanji N5</button>
+    </div>
+    <div id="quiz-main">
+      <div class="quiz-header">
+        <div style="font-size:11px;color:var(--muted)" id="q-cnt">1 / 10</div>
+        <div class="q-prog-track"><div class="q-prog-fill" id="q-pf" style="width:0%"></div></div>
+        <div style="font-size:11px">Score: <span id="q-sc" style="color:var(--accent)">0</span></div>
+      </div>
+      <div class="quiz-card">
+        <div class="q-mode-lbl" id="q-lbl">Hiragana → Romaji</div>
+        <div class="q-char" id="q-char">あ</div>
+        <div class="q-hint" id="q-hint">Select the correct reading</div>
+      </div>
+      <div class="quiz-opts" id="q-opts"></div>
+    </div>
+    <div class="quiz-result" id="quiz-res">
+      <div class="result-char">合格</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Quiz complete</div>
+      <div style="font-family:'Shippori Mincho',serif;font-size:44px;margin-bottom:20px" id="r-sc"></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:22px" id="r-msg"></div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button class="btn btn-primary" onclick="startQuiz()">Try again</button>
+        <button class="btn btn-outline" onclick="S('home')">Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== PHRASES ======== -->
+<div id="screen-phrases" class="screen">
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterP('all',this)">All</button>
+    <button class="filter-btn" onclick="filterP('greet',this)">Greetings</button>
+    <button class="filter-btn" onclick="filterP('travel',this)">Travel</button>
+    <button class="filter-btn" onclick="filterP('food',this)">Food</button>
+    <button class="filter-btn" onclick="filterP('social',this)">Social</button>
+    <button class="filter-btn" onclick="filterP('question',this)">Questions</button>
+  </div>
+  <div class="note" style="margin-bottom:14px">Hover or tap to reveal English · click ▶ to hear pronunciation</div>
+  <div class="phrase-list" id="phrase-list"></div>
+</div>
+
+<!-- ======== NUMBERS ======== -->
+<div id="screen-numbers" class="screen">
+  <div class="sec-title">Numbers 1 – 20 and milestones</div>
+  <div class="num-grid" id="num-grid"></div>
+  <div class="sec-title" style="margin-top:4px">Days of the week</div>
+  <div class="days-grid" id="days-grid"></div>
+  <div class="note" style="margin-top:18px">Pattern: 十一 = juu-ichi (11), 十二 = juu-ni (12). Prefix 十 with tens digit for 20–99.</div>
+  <div class="sec-title" style="margin-top:22px">Common counters</div>
+  <div class="num-grid" id="ctr-grid"></div>
+</div>
+
+<!-- ======== PRONUNCIATION BOT ======== -->
+<div id="screen-bot" class="screen">
+  <div class="bot-wrap">
+    <div class="bot-intro">
+      <h3>発音 Pronunciation Coach</h3>
+      <p>Type a Japanese word or phrase and I'll explain how to pronounce it, play the audio, and let you practice speaking. Your browser's text-to-speech powers the audio — no account needed.</p>
+    </div>
+
+    <div style="margin-bottom:14px">
+      <div class="sec-title">Quick words to try</div>
+      <div class="bot-quick" id="bot-quick"></div>
+    </div>
+
+    <div class="chat-window" id="chat-window">
+      <div class="chat-msg bot">
+        <div class="msg-bubble">
+          <span class="msg-jp">こんにちは！</span>
+          <span class="msg-kana">Konnichiwa</span>
+          <span class="msg-en">Hello! I'm your pronunciation coach. Type any Japanese word or phrase, or pick a quick example above, and I'll break down how to say it for you.</span>
+          <button class="play-word-btn" onclick="speakText('こんにちは')">▶ Hear it</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mic-area">
+      <input class="chat-input" id="chat-in" placeholder="Type Japanese or ask how to say something…" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="mic-btn" id="mic-btn" title="Record your pronunciation" onclick="toggleMic()">🎤</button>
+      <button class="send-btn" onclick="sendChat()">Send</button>
+    </div>
+
+    <div class="listen-area" style="margin-top:16px">
+      <div class="listen-title">Practice pronunciation — listen & repeat</div>
+      <div class="listen-word" id="listen-word">ありがとう</div>
+      <div class="listen-rom" id="listen-rom">arigatou · thank you</div>
+      <div class="listen-btns">
+        <button class="listen-btn lb-play" onclick="speakListen()">▶ Hear word</button>
+        <button class="listen-btn lb-listen" id="repeat-btn" onclick="toggleRepeat()">🎤 Say it</button>
+        <button class="listen-btn" style="background:var(--surface);border-color:var(--border);color:var(--ink)" onclick="nextListenWord()">Next →</button>
+      </div>
+      <div class="feedback-bar fb-neutral" id="feedback-bar">Press "Hear word" to listen, then "Say it" to practice</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ===================== DATA =====================
+const hiragana=[
+  ['あ','a','Vowel'],['い','i','Vowel'],['う','u','Vowel'],['え','e','Vowel'],['お','o','Vowel'],
+  ['か','ka','K'],['き','ki','K'],['く','ku','K'],['け','ke','K'],['こ','ko','K'],
+  ['さ','sa','S'],['し','shi','S'],['す','su','S'],['せ','se','S'],['そ','so','S'],
+  ['た','ta','T'],['ち','chi','T'],['つ','tsu','T'],['て','te','T'],['と','to','T'],
+  ['な','na','N'],['に','ni','N'],['ぬ','nu','N'],['ね','ne','N'],['の','no','N'],
+  ['は','ha','H'],['ひ','hi','H'],['ふ','fu','H'],['へ','he','H'],['ほ','ho','H'],
+  ['ま','ma','M'],['み','mi','M'],['む','mu','M'],['め','me','M'],['も','mo','M'],
+  ['や','ya','Y'],['ゆ','yu','Y'],['よ','yo','Y'],
+  ['ら','ra','R'],['り','ri','R'],['る','ru','R'],['れ','re','R'],['ろ','ro','R'],
+  ['わ','wa','W'],['を','wo','Particle'],['ん','n','Nasal']
+];
+const katakana=[
+  ['ア','a','Vowel'],['イ','i','Vowel'],['ウ','u','Vowel'],['エ','e','Vowel'],['オ','o','Vowel'],
+  ['カ','ka','K'],['キ','ki','K'],['ク','ku','K'],['ケ','ke','K'],['コ','ko','K'],
+  ['サ','sa','S'],['シ','shi','S'],['ス','su','S'],['セ','se','S'],['ソ','so','S'],
+  ['タ','ta','T'],['チ','chi','T'],['ツ','tsu','T'],['テ','te','T'],['ト','to','T'],
+  ['ナ','na','N'],['ニ','ni','N'],['ヌ','nu','N'],['ネ','ne','N'],['ノ','no','N'],
+  ['ハ','ha','H'],['ヒ','hi','H'],['フ','fu','H'],['ヘ','he','H'],['ホ','ho','H'],
+  ['マ','ma','M'],['ミ','mi','M'],['ム','mu','M'],['メ','me','M'],['モ','mo','M'],
+  ['ヤ','ya','Y'],['ユ','yu','Y'],['ヨ','yo','Y'],
+  ['ラ','ra','R'],['リ','ri','R'],['ル','ru','R'],['レ','re','R'],['ロ','ro','R'],
+  ['ワ','wa','W'],['ヲ','wo','Particle'],['ン','n','Nasal']
+];
+
+// KANJI DB: [char, on-yomi, kun-yomi, meaning, level, example]
+const KANJI = {
+  N5:[
+    ['日','ニチ/ジツ','ひ','sun / day','N5','日本 (Nihon)'],['月','ガツ/ゲツ','つき','moon / month','N5','月曜日 (Monday)'],
+    ['火','カ','ひ','fire','N5','火曜日 (Tuesday)'],['水','スイ','みず','water','N5','水曜日 (Wednesday)'],
+    ['木','ボク/モク','き','tree','N5','木曜日 (Thursday)'],['金','キン/コン','かね','gold / money','N5','金曜日 (Friday)'],
+    ['土','ド/ト','つち','earth / soil','N5','土曜日 (Saturday)'],['山','サン','やま','mountain','N5','富士山 (Fujisan)'],
+    ['川','セン','かわ','river','N5','川 (river)'],['人','ジン/ニン','ひと','person','N5','人 (person)'],
+    ['一','イチ','ひと','one','N5','一月 (January)'],['二','ニ','ふた','two','N5','二月 (February)'],
+    ['三','サン','みっ','three','N5','三月 (March)'],['四','シ','よ','four','N5','四月 (April)'],
+    ['五','ゴ','いつ','five','N5','五月 (May)'],['六','ロク','むっ','six','N5','六月 (June)'],
+    ['七','シチ','なな','seven','N5','七月 (July)'],['八','ハチ','やっ','eight','N5','八月 (August)'],
+    ['九','ク/キュウ','ここの','nine','N5','九月 (September)'],['十','ジュウ','とお','ten','N5','十月 (October)'],
+    ['百','ヒャク','—','hundred','N5','百円 (100 yen)'],['千','セン','—','thousand','N5','千円 (1000 yen)'],
+    ['上','ジョウ','うえ','above','N5','上手 (skilled)'],['下','カ','した','below','N5','下手 (unskilled)'],
+    ['中','チュウ','なか','middle','N5','中学校 (middle school)'],['大','ダイ','おお','big','N5','大学 (university)'],
+    ['小','ショウ','ちい','small','N5','小学校 (elementary)'],['国','コク','くに','country','N5','外国 (foreign country)'],
+    ['学','ガク','まなぶ','study','N5','学校 (school)'],['語','ゴ','かたる','language','N5','日本語 (Japanese)'],
+    ['先','セン','さき','ahead/previous','N5','先生 (teacher)'],['生','セイ','いきる','life/birth','N5','先生 (teacher)'],
+    ['年','ネン','とし','year','N5','今年 (this year)'],['本','ホン','もと','origin/book','N5','日本 (Japan)'],
+    ['何','カ','なに','what','N5','何時 (what time)'],['口','コウ','くち','mouth','N5','入口 (entrance)'],
+    ['目','モク','め','eye','N5','目 (eye)'],['耳','ジ','みみ','ear','N5','耳 (ear)'],
+    ['手','シュ','て','hand','N5','手紙 (letter)'],['足','ソク','あし','foot/leg','N5','足 (foot)'],
+  ],
+  N4:[
+    ['会','カイ','あう','meet/society','N4','会社 (company)'],['社','シャ','やしろ','company/shrine','N4','会社 (company)'],
+    ['同','ドウ','おなじ','same','N4','同じ (same)'],['事','ジ','こと','matter/thing','N4','仕事 (work)'],
+    ['仕','シ','つかえる','serve','N4','仕事 (work)'],['場','ジョウ','ば','place/field','N4','場所 (place)'],
+    ['地','チ','じ','ground/land','N4','地図 (map)'],['図','ズ','はかる','diagram/map','N4','地図 (map)'],
+    ['電','デン','—','electricity','N4','電話 (telephone)'],['話','ワ','はなす','talk/story','N4','電話 (telephone)'],
+    ['気','キ','き','spirit/air','N4','天気 (weather)'],['天','テン','あめ','sky/heaven','N4','天気 (weather)'],
+    ['体','タイ','からだ','body','N4','体 (body)'],['力','リョク','ちから','power/strength','N4','力 (power)'],
+    ['意','イ','—','meaning/intention','N4','意味 (meaning)'],['味','ミ','あじ','taste/flavor','N4','意味 (meaning)'],
+    ['思','シ','おもう','think','N4','思い出 (memory)'],['使','シ','つかう','use/messenger','N4','使う (use)'],
+    ['作','サク','つくる','make/create','N4','作る (make)'],['来','ライ','くる','come','N4','来週 (next week)'],
+    ['帰','キ','かえる','return home','N4','帰る (return)'],['着','チャク','きる','arrive/wear','N4','着く (arrive)'],
+    ['売','バイ','うる','sell','N4','売る (sell)'],['買','バイ','かう','buy','N4','買う (buy)'],
+    ['読','ドク','よむ','read','N4','読む (read)'],['書','ショ','かく','write','N4','書く (write)'],
+    ['聞','ブン','きく','listen/ask','N4','聞く (listen)'],['言','ゲン','いう','say/speak','N4','言う (say)'],
+    ['見','ケン','みる','see/look','N4','見る (see)'],['食','ショク','たべる','eat/food','N4','食べる (eat)'],
+    ['飲','イン','のむ','drink','N4','飲む (drink)'],['入','ニュウ','いる','enter','N4','入る (enter)'],
+    ['出','シュツ','でる','exit/leave','N4','出る (exit)'],['行','コウ','いく','go','N4','行く (go)'],
+    ['立','リツ','たつ','stand','N4','立つ (stand)'],['走','ソウ','はしる','run','N4','走る (run)'],
+  ],
+  N3:[
+    ['感','カン','—','feeling/sense','N3','感じる (feel)'],['情','ジョウ','なさけ','emotion/situation','N3','感情 (emotion)'],
+    ['心','シン','こころ','heart/mind','N3','心 (heart)'],['考','コウ','かんがえる','think/consider','N3','考える (think)'],
+    ['知','チ','しる','know/wisdom','N3','知る (know)'],['理','リ','—','reason/logic','N3','理由 (reason)'],
+    ['由','ユ','よし','reason/cause','N3','理由 (reason)'],['問','モン','とう','question/problem','N3','問題 (problem)'],
+    ['題','ダイ','—','topic/title','N3','問題 (problem)'],['答','トウ','こたえる','answer','N3','答える (answer)'],
+    ['習','シュウ','ならう','learn/practice','N3','練習 (practice)'],['練','レン','ねる','practice/train','N3','練習 (practice)'],
+    ['料','リョウ','—','materials/fee','N3','料理 (cooking)'],['理','リ','ことわり','reason/manage','N3','料理 (cooking)'],
+    ['医','イ','—','medicine/doctor','N3','医者 (doctor)'],['者','シャ','もの','person/one who','N3','医者 (doctor)'],
+    ['病','ビョウ','やむ','illness','N3','病気 (illness)'],['院','イン','—','institution','N3','病院 (hospital)'],
+    ['映','エイ','うつる','reflect/project','N3','映画 (movie)'],['画','ガ','えがく','picture/plan','N3','映画 (movie)'],
+    ['音','オン','おと','sound','N3','音楽 (music)'],['楽','ガク','たのしむ','music/enjoy','N3','音楽 (music)'],
+    ['旅','リョ','たび','travel','N3','旅行 (travel)'],['行','コウ','いく','go/travel','N3','旅行 (travel)'],
+    ['家','カ','いえ','house/family','N3','家族 (family)'],['族','ゾク','—','tribe/family','N3','家族 (family)'],
+    ['働','ドウ','はたらく','work/labor','N3','働く (work)'],['始','シ','はじめる','begin/start','N3','始まる (begin)'],
+    ['終','シュウ','おわる','end/finish','N3','終わる (end)'],['続','ゾク','つづく','continue','N3','続ける (continue)'],
+  ],
+  N2:[
+    ['企','キ','くわだてる','plan/scheme','N2','企業 (enterprise)'],['業','ギョウ','わざ','business/work','N2','企業 (enterprise)'],
+    ['済','サイ','すむ','settle/finish','N2','経済 (economy)'],['経','ケイ','へる','pass through','N2','経済 (economy)'],
+    ['政','セイ','まつりごと','politics/govern','N2','政府 (government)'],['府','フ','—','urban prefecture','N2','政府 (government)'],
+    ['法','ホウ','のり','law/method','N2','法律 (law)'],['律','リツ','—','law/regulation','N2','法律 (law)'],
+    ['権','ケン','—','right/authority','N2','人権 (human rights)'],['利','リ','きく','benefit/profit','N2','権利 (rights)'],
+    ['建','ケン','たてる','build/construct','N2','建物 (building)'],['設','セツ','もうける','establish/set up','N2','設備 (facilities)'],
+    ['機','キ','はた','machine/chance','N2','機械 (machine)'],['械','カイ','—','machine/contraption','N2','機械 (machine)'],
+    ['技','ギ','わざ','skill/technique','N2','技術 (technology)'],['術','ジュツ','—','art/technique','N2','技術 (technology)'],
+    ['科','カ','—','subject/department','N2','科学 (science)'],['学','ガク','まなぶ','learning','N2','科学 (science)'],
+    ['研','ケン','—','sharpen/research','N2','研究 (research)'],['究','キュウ','きわめる','investigate','N2','研究 (research)'],
+    ['文','ブン','ふみ','writing/sentence','N2','文化 (culture)'],['化','カ','ける','change/transform','N2','文化 (culture)'],
+    ['環','カン','—','environment/ring','N2','環境 (environment)'],['境','キョウ','さかい','boundary/border','N2','環境 (environment)'],
+    ['資','シ','—','resources/funds','N2','資源 (resources)'],['源','ゲン','みなもと','source/origin','N2','資源 (resources)'],
+    ['管','カン','くだ','pipe/control','N2','管理 (management)'],['理','リ','ことわり','reason/manage','N2','管理 (management)'],
+    ['制','セイ','—','system/control','N2','制度 (system)'],['度','ド','たび','degree/time','N2','制度 (system)'],
+  ],
+  N1:[
+    ['覇','ハ','—','supremacy/rule','N1','覇権 (hegemony)'],['権','ケン','—','authority/right','N1','覇権 (hegemony)'],
+    ['緻','チ','—','fine/elaborate','N1','緻密 (precise)'],['密','ミツ','—','dense/secret','N1','緻密 (precise)'],
+    ['憬','ケイ','あこがれる','yearn/long for','N1','憧憬 (longing)'],['憧','ショウ','あこがれる','long for','N1','憧憬 (longing)'],
+    ['醸','ジョウ','かもす','brew/ferment','N1','醸成 (cultivate)'],['成','セイ','なる','become/achieve','N1','醸成 (cultivate)'],
+    ['拙','セツ','つたない','unskilled/crude','N1','拙速 (hasty)'],['速','ソク','はやい','fast/quick','N1','拙速 (hasty)'],
+    ['鑑','カン','かんがみる','mirror/model','N1','鑑賞 (appreciation)'],['賞','ショウ','—','prize/appreciate','N1','鑑賞 (appreciation)'],
+    ['廉','レン','やすい','honest/cheap','N1','廉潔 (integrity)'],['潔','ケツ','いさぎよい','pure/clean','N1','廉潔 (integrity)'],
+    ['諭','ユ','さとす','admonish/explain','N1','教諭 (teacher)'],['倣','ホウ','ならう','imitate/follow','N1','模倣 (imitation)'],
+    ['模','モ','—','model/pattern','N1','模倣 (imitation)'],['卓','タク','—','table/superior','N1','卓越 (excellence)'],
+    ['越','エツ','こえる','exceed/surpass','N1','卓越 (excellence)'],['顕','ケン','あらわれる','manifest/obvious','N1','顕著 (remarkable)'],
+    ['著','チョ','あらわす','notable/author','N1','顕著 (remarkable)'],['勲','クン','—','merit/decoration','N1','勲章 (medal)'],
+    ['章','ショウ','—','chapter/badge','N1','勲章 (medal)'],['慣','カン','なれる','accustom/habit','N1','慣習 (custom)'],
+    ['習','シュウ','ならう','learn/custom','N1','慣習 (custom)'],['渉','ショウ','わたる','cross/negotiate','N1','交渉 (negotiation)'],
+    ['峻','シュン','—','steep/strict','N1','峻厳 (strict/austere)'],['厳','ゲン','おごそか','strict/solemn','N1','峻厳 (strict)'],
+  ]
+};
+
+const phrases=[
+  {jp:'こんにちは',kana:'Konnichiwa',en:'Hello / Good afternoon',cat:'greet'},
+  {jp:'おはようございます',kana:'Ohayou gozaimasu',en:'Good morning',cat:'greet'},
+  {jp:'こんばんは',kana:'Konbanwa',en:'Good evening',cat:'greet'},
+  {jp:'さようなら',kana:'Sayounara',en:'Goodbye',cat:'greet'},
+  {jp:'はじめまして',kana:'Hajimemashite',en:'Nice to meet you',cat:'social'},
+  {jp:'ありがとうございます',kana:'Arigatou gozaimasu',en:'Thank you very much',cat:'social'},
+  {jp:'すみません',kana:'Sumimasen',en:'Excuse me / Sorry',cat:'social'},
+  {jp:'わかりません',kana:'Wakarimasen',en:"I don't understand",cat:'social'},
+  {jp:'もう一度お願いします',kana:'Mou ichido onegaishimasu',en:'Please say that again',cat:'social'},
+  {jp:'日本語が少し話せます',kana:'Nihongo ga sukoshi hanasemasu',en:'I speak a little Japanese',cat:'social'},
+  {jp:'トイレはどこですか',kana:'Toire wa doko desu ka?',en:'Where is the toilet?',cat:'travel'},
+  {jp:'駅はどこですか',kana:'Eki wa doko desu ka?',en:'Where is the station?',cat:'travel'},
+  {jp:'いくらですか',kana:'Ikura desu ka?',en:'How much is it?',cat:'travel'},
+  {jp:'これをください',kana:'Kore wo kudasai',en:"I'll have this please",cat:'travel'},
+  {jp:'タクシーを呼んでください',kana:'Takushii wo yonde kudasai',en:'Please call a taxi',cat:'travel'},
+  {jp:'おいしい！',kana:'Oishii!',en:'Delicious!',cat:'food'},
+  {jp:'水をください',kana:'Mizu wo kudasai',en:'Water please',cat:'food'},
+  {jp:'おすすめは何ですか',kana:'Osusume wa nan desu ka?',en:'What do you recommend?',cat:'food'},
+  {jp:'アレルギーがあります',kana:'Arerugii ga arimasu',en:'I have an allergy',cat:'food'},
+  {jp:'お会計をお願いします',kana:'Okaikei wo onegaishimasu',en:'The bill please',cat:'food'},
+  {jp:'これは何ですか',kana:'Kore wa nan desu ka?',en:'What is this?',cat:'question'},
+  {jp:'いつですか',kana:'Itsu desu ka?',en:'When is it?',cat:'question'},
+  {jp:'誰ですか',kana:'Dare desu ka?',en:'Who is it?',cat:'question'},
+  {jp:'どうして',kana:'Doushite',en:'Why?',cat:'question'},
+  {jp:'どのくらいかかりますか',kana:'Dono kurai kakarimasu ka?',en:'How long does it take?',cat:'question'},
+];
+
+const numbers=[
+  ['一','いち','ichi',1],['二','に','ni',2],['三','さん','san',3],['四','よん','yon',4],
+  ['五','ご','go',5],['六','ろく','roku',6],['七','なな','nana',7],['八','はち','hachi',8],
+  ['九','きゅう','kyuu',9],['十','じゅう','juu',10],['十一','じゅういち','juuichi',11],
+  ['十五','じゅうご','juugo',15],['二十','にじゅう','nijuu',20],['三十','さんじゅう','sanjuu',30],
+  ['五十','ごじゅう','gojuu',50],['百','ひゃく','hyaku',100],['千','せん','sen',1000],['万','まん','man',10000],
+];
+const days=[['月','げつ','Mon'],['火','か','Tue'],['水','すい','Wed'],['木','もく','Thu'],['金','きん','Fri'],['土','ど','Sat'],['日','にち','Sun']];
+const counters=[
+  ['一枚','いちまい','ichi-mai','1 flat thing'],['二本','にほん','ni-hon','2 long things'],
+  ['三冊','さんさつ','san-satsu','3 books'],['四台','よんだい','yon-dai','4 machines'],
+  ['五人','ごにん','go-nin','5 people'],['六匹','ろっぴき','roppiki','6 small animals'],
+];
+
+const quickWords=[
+  {jp:'ありがとう',rom:'arigatou',en:'thank you'},
+  {jp:'すみません',rom:'sumimasen',en:'excuse me'},
+  {jp:'はい',rom:'hai',en:'yes'},
+  {jp:'いいえ',rom:'iie',en:'no'},
+  {jp:'おいしい',rom:'oishii',en:'delicious'},
+  {jp:'さくら',rom:'sakura',en:'cherry blossom'},
+  {jp:'東京',rom:'toukyou',en:'Tokyo'},
+  {jp:'愛',rom:'ai',en:'love'},
+  {jp:'侍',rom:'samurai',en:'samurai'},
+  {jp:'夢',rom:'yume',en:'dream'},
+];
+
+const listenWords=[
+  {jp:'ありがとう',rom:'arigatou · thank you'},
+  {jp:'こんにちは',rom:'konnichiwa · hello'},
+  {jp:'さくら',rom:'sakura · cherry blossom'},
+  {jp:'東京',rom:'toukyou · Tokyo'},
+  {jp:'愛',rom:'ai · love'},
+  {jp:'夢',rom:'yume · dream'},
+  {jp:'空',rom:'sora · sky'},
+  {jp:'海',rom:'umi · sea'},
+  {jp:'山',rom:'yama · mountain'},
+  {jp:'花',rom:'hana · flower'},
+  {jp:'勉強',rom:'benkyou · study'},
+  {jp:'友達',rom:'tomodachi · friend'},
+];
+
+// ===================== STATE =====================
+const learned={hira:new Set(),kata:new Set(),kanji:new Set()};
+let curHira=0, curKata=0;
+let quizMode='hira', quizData=[], qIdx=0, qScore=0, qTotal=0;
+let currentKanjiLevel='N5';
+let pracMode='flash', pracLevels=new Set(['N5']), pracDeck=[], pracIdx=0, pracGood=0, pracHard=0;
+let currentPracCard=null;
+let listenIdx=0, isListening=false, isMicListening=false;
+let recognition=null;
+let writeCardIdx=0, writePool=[];
+let isCardRevealed=false;
+
+// ===================== SCREEN =====================
+function S(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active')});
+  if(id==='quiz')startQuiz();
+  if(id==='practice')buildPracDeck();
+  updateStats();
+}
+
+// ===================== CHAR GRIDS =====================
+function buildCharGrid(data,cid,type){
+  const g=document.getElementById(cid); g.innerHTML='';
+  data.forEach(([ch,rom,row],i)=>{
+    const d=document.createElement('div');
+    d.className='char-tile'+(learned[type].has(ch)?' mastered':'');
+    d.innerHTML='<span class="cjp">'+ch+'</span><span class="crom">'+rom+'</span>';
+    d.onclick=()=>{
+      if(type==='hira'){curHira=i;document.getElementById('hd-char').textContent=ch;document.getElementById('hd-rom').textContent=rom;document.getElementById('hd-tip').textContent=row+'-row · tap Mark to track';const p=document.getElementById('hira-det');p.classList.add('open');p.scrollIntoView({behavior:'smooth',block:'nearest'});}
+      else{curKata=i;document.getElementById('kd-char').textContent=ch;document.getElementById('kd-rom').textContent=rom;const p=document.getElementById('kata-det');p.classList.add('open');p.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    };
+    g.appendChild(d);
+  });
+}
+function closeDet(id){document.getElementById(id).classList.remove('open')}
+function markChar(type,idx){
+  const data=type==='hira'?hiragana:katakana;
+  learned[type].add(data[idx][0]);
+  buildCharGrid(type==='hira'?hiragana:katakana,type+'-grid',type);
+  closeDet(type+'-det');
+  updateStats();
+}
+
+// ===================== KANJI LEVELS =====================
+function showKanjiLevel(lv,btn){
+  currentKanjiLevel=lv;
+  document.querySelectorAll('.level-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const counts={N5:40,N4:36,N3:30,N2:30,N1:28};
+  const descs={N5:'Absolute beginner — numbers, nature, basic verbs',N4:'Elementary — daily life, common verbs and adjectives',N3:'Intermediate — workplace, travel, everyday situations',N2:'Upper-intermediate — news, business, formal writing',N1:'Advanced — literary, technical, specialised vocabulary'};
+  document.getElementById('kanji-level-info').textContent=lv+' · '+descs[lv];
+  const g=document.getElementById('kanji-grid'); g.innerHTML='';
+  const lvColors={N5:'#1565c0',N4:'#2e7d32',N3:'#b8860b',N2:'#6a1b9a',N1:'#c0392b'};
+  (KANJI[lv]||[]).forEach(([ch,on,kun,meaning,level,ex])=>{
+    const d=document.createElement('div');
+    d.className='kanji-card kc-'+lv.toLowerCase();
+    d.innerHTML='<div class="k-char">'+ch+'</div><div class="k-on">'+on+'</div><div class="k-kun">'+kun+'</div><div class="k-meaning">'+meaning+'</div>';
+    d.onclick=()=>{
+      d.classList.add('viewed');
+      learned.kanji.add(ch);
+      document.getElementById('kdm-char').textContent=ch;
+      document.getElementById('kdm-char').style.color=lvColors[lv];
+      document.getElementById('kdm-meaning').textContent=meaning;
+      document.getElementById('kdm-on').textContent=on;
+      document.getElementById('kdm-kun').textContent=kun;
+      document.getElementById('kdm-lv').textContent=level;
+      document.getElementById('kdm-ex').textContent=ex;
+      document.getElementById('kdm').classList.add('open');
+      updateStats();
+    };
+    g.appendChild(d);
+  });
+}
+
+// ===================== PRACTICE =====================
+function buildPracDeck(){
+  const allCards=[];
+  pracLevels.forEach(lv=>{
+    (KANJI[lv]||[]).forEach(row=>allCards.push(row));
+  });
+  pracDeck=allCards.sort(()=>Math.random()-0.5);
+  pracIdx=0; pracGood=0; pracHard=0; isCardRevealed=false;
+  document.getElementById('prac-total').textContent=pracDeck.length;
+  document.getElementById('prac-good').textContent=0;
+  document.getElementById('prac-hard').textContent=0;
+  showPracCard();
+}
+
+function showPracCard(){
+  if(!pracDeck.length){document.getElementById('pc-q').textContent='No cards';return;}
+  const card=pracDeck[pracIdx%pracDeck.length];
+  currentPracCard=card;
+  isCardRevealed=false;
+  const [ch,on,kun,meaning,lv]=card;
+  const lvColors={N5:'#e3f2fd',N4:'#e8f5e9',N3:'#fff8e1',N2:'#f3e5f5',N1:'#ffebee'};
+  const lvTxt={N5:'#1565c0',N4:'#2e7d32',N3:'#b8860b',N2:'#6a1b9a',N1:'#c0392b'};
+  document.getElementById('pc-q').textContent=ch;
+  document.getElementById('pc-hint').style.opacity='0.4';
+  document.getElementById('pc-hint').textContent='Tap to reveal meaning';
+  document.getElementById('pc-rev').textContent=meaning;
+  document.getElementById('pc-rev').classList.remove('show');
+  document.getElementById('pc-ext').textContent=on+' · '+kun;
+  document.getElementById('pc-ext').classList.remove('show');
+  const badge=document.getElementById('pc-badge');
+  badge.textContent=lv;
+  badge.style.background=lvColors[lv]||'var(--surface)';
+  badge.style.color=lvTxt[lv]||'var(--muted)';
+  document.getElementById('prac-idx').textContent=(pracIdx%pracDeck.length)+1;
+  document.getElementById('prac-btns').style.display='none';
+}
+
+function revealCard(){
+  if(isCardRevealed)return;
+  isCardRevealed=true;
+  document.getElementById('pc-hint').textContent='Good = remembered · Hard = need review';
+  document.getElementById('pc-hint').style.opacity='0.3';
+  document.getElementById('pc-rev').classList.add('show');
+  document.getElementById('pc-ext').classList.add('show');
+  document.getElementById('prac-btns').style.display='flex';
+}
+
+function gradePrac(grade){
+  if(grade==='good'){pracGood++;document.getElementById('prac-good').textContent=pracGood;learned.kanji.add(currentPracCard[0]);}
+  else if(grade==='hard'){pracHard++;document.getElementById('prac-hard').textContent=pracHard;}
+  pracIdx++;
+  if(pracIdx>=pracDeck.length){pracDeck=pracDeck.sort(()=>Math.random()-0.5);pracIdx=0;}
+  showPracCard();
+  updateStats();
+}
+
+function shufflePrac(){pracDeck=pracDeck.sort(()=>Math.random()-0.5);pracIdx=0;showPracCard();}
+
+function togglePracLv(lv,btn){
+  if(pracLevels.has(lv)&&pracLevels.size>1){pracLevels.delete(lv);btn.classList.remove('on');}
+  else{pracLevels.add(lv);btn.classList.add('on');}
+  buildPracDeck();
+}
+
+function setPracMode(mode,btn){
+  pracMode=mode;
+  document.querySelectorAll('.prac-mode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('prac-flash').style.display=mode==='flash'?'block':'none';
+  document.getElementById('prac-write').style.display=mode==='write'?'block':'none';
+  if(mode==='write')buildWritePool();
+}
+
+function buildWritePool(){
+  writePool=[];
+  pracLevels.forEach(lv=>(KANJI[lv]||[]).forEach(r=>writePool.push(r)));
+  writePool=writePool.sort(()=>Math.random()-0.5);
+  writeCardIdx=0;
+  showWriteCard();
+}
+
+function showWriteCard(){
+  if(!writePool.length)return;
+  const [ch,on,kun,meaning]=writePool[writeCardIdx%writePool.length];
+  document.getElementById('write-target').textContent=ch;
+  document.getElementById('write-rom').textContent=on+' · '+kun+' · '+meaning;
+  clearCanvas();
+}
+
+function nextWriteCard(){writeCardIdx++;showWriteCard();}
+
+// Canvas drawing
+let drawing=false, ctx=null;
+function initCanvas(){
+  const canvas=document.getElementById('writeCanvas');
+  if(!canvas)return;
+  ctx=canvas.getContext('2d');
+  ctx.strokeStyle='#1a1412';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
+  canvas.addEventListener('mousedown',e=>{drawing=true;const r=canvas.getBoundingClientRect();ctx.beginPath();ctx.moveTo(e.clientX-r.left,e.clientY-r.top)});
+  canvas.addEventListener('mousemove',e=>{if(!drawing)return;const r=canvas.getBoundingClientRect();ctx.lineTo(e.clientX-r.left,e.clientY-r.top);ctx.stroke()});
+  canvas.addEventListener('mouseup',()=>drawing=false);
+  canvas.addEventListener('mouseleave',()=>drawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;const r=canvas.getBoundingClientRect();const t=e.touches[0];ctx.beginPath();ctx.moveTo(t.clientX-r.left,t.clientY-r.top)});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const r=canvas.getBoundingClientRect();const t=e.touches[0];ctx.lineTo(t.clientX-r.left,t.clientY-r.top);ctx.stroke()});
+  canvas.addEventListener('touchend',()=>drawing=false);
+}
+function clearCanvas(){if(ctx){const c=document.getElementById('writeCanvas');ctx.clearRect(0,0,c.width,c.height);}}
+
+// ===================== QUIZ =====================
+function setQuizMode(m){
+  quizMode=m;
+  document.querySelectorAll('.mode-btn').forEach((b,i)=>b.classList.toggle('active',['hira','kata','mixed','kanji'][i]===m));
+  startQuiz();
+}
+
+function startQuiz(){
+  qIdx=0;qScore=0;
+  document.getElementById('quiz-main').style.display='block';
+  document.getElementById('quiz-res').classList.remove('show');
+  let pool;
+  if(quizMode==='hira')pool=hiragana.map(([c,r])=>({ch:c,ans:r,pool:hiragana.map(x=>x[1])}));
+  else if(quizMode==='kata')pool=katakana.map(([c,r])=>({ch:c,ans:r,pool:katakana.map(x=>x[1])}));
+  else if(quizMode==='mixed')pool=[...hiragana,...katakana].map(([c,r])=>({ch:c,ans:r,pool:[...hiragana,...katakana].map(x=>x[1])}));
+  else pool=(KANJI['N5']||[]).map(([c,on,kun,m])=>({ch:c,ans:m,pool:(KANJI['N5']||[]).map(x=>x[3])}));
+  const shuffled=pool.sort(()=>Math.random()-0.5).slice(0,10);
+  quizData=shuffled.map(item=>{
+    const wrong=item.pool.filter(x=>x!==item.ans).sort(()=>Math.random()-0.5).slice(0,3);
+    return{...item,opts:[item.ans,...wrong].sort(()=>Math.random()-0.5)};
+  });
+  showQ();
+}
+
+function showQ(){
+  if(qIdx>=quizData.length){endQuiz();return;}
+  const q=quizData[qIdx];
+  const ce=document.getElementById('q-char');
+  ce.classList.add('flip');setTimeout(()=>ce.classList.remove('flip'),200);
+  ce.textContent=q.ch;
+  document.getElementById('q-cnt').textContent=(qIdx+1)+' / '+quizData.length;
+  document.getElementById('q-pf').style.width=Math.round(qIdx/quizData.length*100)+'%';
+  document.getElementById('q-lbl').textContent=quizMode==='kanji'?'Kanji → Meaning':quizMode==='hira'?'Hiragana → Romaji':quizMode==='kata'?'Katakana → Romaji':'Mixed → Romaji';
+  document.getElementById('q-hint').textContent=quizMode==='kanji'?'Select the correct meaning':'Select the correct romaji';
+  const opts=document.getElementById('q-opts');opts.innerHTML='';
+  q.opts.forEach(o=>{
+    const b=document.createElement('button');b.className='quiz-opt';b.textContent=o;
+    b.onclick=()=>{
+      document.querySelectorAll('.quiz-opt').forEach(bt=>{bt.onclick=null;if(bt.textContent===q.ans)bt.classList.add('correct');else if(bt.textContent===o&&o!==q.ans)bt.classList.add('wrong');});
+      if(o===q.ans){qScore++;qTotal++;document.getElementById('q-sc').textContent=qScore;}else qTotal++;
+      updateStats();
+      setTimeout(()=>{qIdx++;showQ();},800);
+    };
+    opts.appendChild(b);
+  });
+}
+
+function endQuiz(){
+  document.getElementById('quiz-main').style.display='none';
+  document.getElementById('quiz-res').classList.add('show');
+  document.getElementById('r-sc').textContent=qScore+' / '+quizData.length;
+  const p=Math.round(qScore/quizData.length*100);
+  document.getElementById('r-msg').textContent=['Keep practicing!','Good — review the missed ones.','Solid work!','Great job!','Excellent, almost perfect!','完璧！Perfect!'][Math.min(5,Math.floor(p/20))];
+  document.getElementById('q-pf').style.width='100%';
+}
+
+// ===================== PHRASES =====================
+function buildPhrases(filter){
+  const list=document.getElementById('phrase-list');
+  const tm={greet:'tg',travel:'tt',food:'tf',social:'ts',question:'tq'};
+  list.innerHTML='';
+  phrases.filter(p=>!filter||filter==='all'||p.cat===filter).forEach(p=>{
+    const d=document.createElement('div');d.className='phrase-item';
+    d.innerHTML='<div><div class="phrase-jp">'+p.jp+'</div><div class="phrase-kana">'+p.kana+'</div></div><div class="phrase-en hidden">'+p.en+'</div><span class="phrase-tag '+tm[p.cat]+'">'+p.cat+'</span>';
+    d.onclick=()=>d.querySelector('.phrase-en').classList.toggle('hidden');
+    list.appendChild(d);
+  });
+}
+
+function filterP(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildPhrases(cat);
+}
+
+// ===================== NUMBERS =====================
+function buildNumbers(){
+  const g=document.getElementById('num-grid');g.innerHTML='';
+  numbers.forEach(([k,h,r,n])=>{const d=document.createElement('div');d.className='num-card';d.innerHTML='<div class="num-kanji">'+k+'</div><div class="num-n">'+n+'</div><div class="num-rom">'+r+'</div><div class="num-hira">'+h+'</div>';g.appendChild(d);});
+  const dg=document.getElementById('days-grid');dg.innerHTML='';
+  days.forEach(([k,h,en])=>{const d=document.createElement('div');d.className='day-card';d.innerHTML='<div class="day-kanji">'+k+'曜日</div><div class="day-rom">'+h+'</div><div class="day-en">'+en+'</div>';dg.appendChild(d);});
+  const cg=document.getElementById('ctr-grid');cg.innerHTML='';
+  counters.forEach(([k,h,r,m])=>{const d=document.createElement('div');d.className='num-card';d.innerHTML='<div class="num-kanji">'+k+'</div><div class="num-rom">'+r+'</div><div class="num-hira">'+h+'</div><div class="num-n">'+m+'</div>';cg.appendChild(d);});
+}
+
+// ===================== TTS =====================
+function speakText(text,rate=0.85){
+  if(!text)return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';u.rate=rate;u.pitch=1;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ===================== PRONUNCIATION BOT =====================
+const pronGuide={
+  'あ':'ah (as in "father")',
+  'い':'ee (as in "see")',
+  'う':'oo (lips not rounded, as in "dude")',
+  'え':'eh (as in "bed")',
+  'お':'oh (as in "go")',
+  'ん':'n (nasal, like "ng" before a pause)',
+  'つ':'tsu — put tongue on roof, then release with a slight "ts" sound',
+  'し':'shi — softer than English "she"',
+  'ち':'chi — like English "cheese" without the "ee"',
+  'ふ':'fu — a soft, almost "who" sound',
+  'r':'Japanese r is between English r and l — tap the tongue lightly',
+};
+
+function buildBotQuick(){
+  const c=document.getElementById('bot-quick');c.innerHTML='';
+  quickWords.forEach(w=>{
+    const b=document.createElement('button');b.className='quick-btn';
+    b.innerHTML='<span class="qj">'+w.jp+'</span>'+w.en;
+    b.onclick=()=>processBotInput(w.jp,w.rom,w.en);
+    c.appendChild(b);
+  });
+}
+
+function sendChat(){
+  const inp=document.getElementById('chat-in');
+  const text=inp.value.trim();
+  if(!text)return;
+  inp.value='';
+  addUserMsg(text);
+  setTimeout(()=>botRespond(text),400);
+}
+
+function addUserMsg(text){
+  const w=document.getElementById('chat-window');
+  const d=document.createElement('div');d.className='chat-msg user';
+  d.innerHTML='<div class="msg-bubble">'+escHtml(text)+'</div>';
+  w.appendChild(d);w.scrollTop=w.scrollHeight;
+}
+
+function addBotMsg(html){
+  const w=document.getElementById('chat-window');
+  const d=document.createElement('div');d.className='chat-msg bot';
+  d.innerHTML='<div class="msg-bubble">'+html+'</div>';
+  w.appendChild(d);w.scrollTop=w.scrollHeight;
+}
+
+function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function processBotInput(jp,rom,en){
+  addUserMsg(jp||en);
+  setTimeout(()=>botRespond(jp||en,rom,en),400);
+}
+
+function botRespond(input,romHint,enHint){
+  // Check if it matches a known phrase
+  const match=phrases.find(p=>p.jp===input||p.kana.toLowerCase()===input.toLowerCase()||input.toLowerCase().includes(p.kana.toLowerCase().split(' ')[0]));
+  const kanjiMatch=Object.values(KANJI).flat().find(([ch])=>input.includes(ch));
+
+  let html='';
+  if(match){
+    html='<span class="msg-jp">'+match.jp+'</span><span class="msg-kana">'+match.kana+'</span><span class="msg-en">'+match.en+'</span>';
+    html+=buildPronBreakdown(match.jp,match.kana);
+    html+='<button class="play-word-btn" onclick="speakText(\''+match.jp.replace(/'/g,"\\'")+'\')" >▶ Hear it</button>';
+  } else if(enHint&&romHint){
+    html='<span class="msg-jp">'+input+'</span><span class="msg-kana">'+romHint+'</span><span class="msg-en">'+enHint+'</span>';
+    html+=buildPronBreakdown(input,romHint);
+    html+='<button class="play-word-btn" onclick="speakText(\''+input.replace(/'/g,"\\'")+'\')" >▶ Hear it</button>';
+  } else if(/[\u3000-\u9fff]/.test(input)){
+    // Japanese text detected
+    html='<span class="msg-jp">'+escHtml(input)+'</span>';
+    html+='<span class="msg-kana" style="margin-top:6px;display:block">I\'ll read this aloud for you.</span>';
+    html+=buildPronBreakdown(input,'');
+    html+='<button class="play-word-btn" onclick="speakText(\''+input.replace(/'/g,"\\'")+'\')" >▶ Hear pronunciation</button>';
+  } else {
+    // English or unknown
+    const lower=input.toLowerCase();
+    const tipKey=Object.keys(pronGuide).find(k=>lower.includes(k));
+    if(tipKey){
+      html='<span class="msg-en" style="display:block;margin-bottom:8px">Pronunciation tip for <strong>'+tipKey+'</strong>:</span>';
+      html+='<span style="display:block;font-size:13px;color:var(--ink)">'+pronGuide[tipKey]+'</span>';
+    } else {
+      html='<span class="msg-en">Try typing a Japanese word like <strong>さくら</strong>, <strong>ありがとう</strong>, or ask "how to say thank you" and I\'ll help you pronounce it!</span>';
+      if(lower.includes('thank')){html='<span class="msg-jp">ありがとう</span><span class="msg-kana">arigatou</span><span class="msg-en">Thank you — a·ri·ga·to·u. Each vowel is short and clear.</span><button class="play-word-btn" onclick="speakText(\'ありがとう\')">▶ Hear it</button>';}
+      else if(lower.includes('hello')||lower.includes('hi')){html='<span class="msg-jp">こんにちは</span><span class="msg-kana">konnichiwa</span><span class="msg-en">Hello — kon·ni·chi·wa. The は is read "wa" here (special particle usage).</span><button class="play-word-btn" onclick="speakText(\'こんにちは\')">▶ Hear it</button>';}
+      else if(lower.includes('sorry')||lower.includes('excuse')){html='<span class="msg-jp">すみません</span><span class="msg-kana">sumimasen</span><span class="msg-en">Excuse me / Sorry — su·mi·ma·sen. Keep each syllable even.</span><button class="play-word-btn" onclick="speakText(\'すみません\')">▶ Hear it</button>';}
+    }
+  }
+  addBotMsg(html||'<span class="msg-en">I didn\'t quite catch that. Try typing Japanese characters or a phrase like "thank you".</span>');
+}
+
+function buildPronBreakdown(jp,rom){
+  const tips=[];
+  if(jp.includes('つ'))tips.push('"つ" = tsu — tongue touches roof, quick release');
+  if(jp.includes('し'))tips.push('"し" = shi — softer than English "she"');
+  if(jp.includes('ち'))tips.push('"ち" = chi — like "chee" but crisp');
+  if(jp.includes('ん'))tips.push('"ん" = n — nasal hum at end of syllable');
+  if(jp.includes('は')&&(jp.includes('こんにちは')||jp.includes('こんばんは')))tips.push('"は" here = "wa" (special particle pronunciation)');
+  if(rom.includes('r'))tips.push('Japanese "r" — light tongue tap, between r and l');
+  if(rom.includes('uu')||rom.includes('aa')||rom.includes('ii'))tips.push('Double vowel = hold the sound twice as long (長音 chouon)');
+  if(!tips.length)return '';
+  return '<ul style="margin-top:10px;padding-left:14px;font-size:11px;color:var(--muted);line-height:1.8">'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+}
+
+// Speech recognition
+function toggleMic(){
+  if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){
+    addBotMsg('<span class="msg-en">Speech recognition is not supported in this browser. Try Chrome or Edge on desktop.</span>');
+    return;
+  }
+  if(isMicListening){stopMic();return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  recognition=new SR();
+  recognition.lang='ja-JP';recognition.continuous=false;recognition.interimResults=false;
+  recognition.onresult=e=>{
+    const txt=e.results[0][0].transcript;
+    document.getElementById('chat-in').value=txt;
+    stopMic();
+    sendChat();
+  };
+  recognition.onerror=()=>stopMic();
+  recognition.onend=()=>stopMic();
+  recognition.start();
+  isMicListening=true;
+  document.getElementById('mic-btn').classList.add('listening');
+  document.getElementById('mic-btn').title='Listening…';
+}
+function stopMic(){
+  isMicListening=false;
+  document.getElementById('mic-btn').classList.remove('listening');
+  document.getElementById('mic-btn').title='Record your pronunciation';
+  if(recognition)try{recognition.stop();}catch(e){}
+}
+
+// Listen & repeat
+function speakListen(){
+  speakText(document.getElementById('listen-word').textContent,0.75);
+}
+
+function nextListenWord(){
+  listenIdx=(listenIdx+1)%listenWords.length;
+  const w=listenWords[listenIdx];
+  document.getElementById('listen-word').textContent=w.jp;
+  document.getElementById('listen-rom').textContent=w.rom;
+  document.getElementById('feedback-bar').textContent='Press "Hear word" to listen, then "Say it" to practice';
+  document.getElementById('feedback-bar').className='feedback-bar fb-neutral';
+  if(isListening){stopRepeatListen();}
+}
+
+function toggleRepeat(){
+  if(isListening){stopRepeatListen();return;}
+  if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){
+    document.getElementById('feedback-bar').textContent='Speech recognition not supported. Try Chrome or Edge.';
+    document.getElementById('feedback-bar').className='feedback-bar fb-bad';
+    return;
+  }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const rc=new SR();
+  rc.lang='ja-JP';rc.continuous=false;rc.interimResults=false;
+  const target=document.getElementById('listen-word').textContent;
+  rc.onresult=e=>{
+    const said=e.results[0][0].transcript;
+    const conf=e.results[0][0].confidence;
+    const fb=document.getElementById('feedback-bar');
+    if(said===target||(conf>0.7&&said.includes(target.charAt(0)))){
+      fb.textContent='✓ Great pronunciation! You said: "'+said+'"';
+      fb.className='feedback-bar fb-good';
+    } else if(conf>0.4){
+      fb.textContent='Getting there! You said: "'+said+'" — try again.';
+      fb.className='feedback-bar fb-ok';
+    } else {
+      fb.textContent='Hmm, I heard: "'+said+'" — listen again and try slowly.';
+      fb.className='feedback-bar fb-bad';
+    }
+    stopRepeatListen();
+  };
+  rc.onerror=()=>{
+    document.getElementById('feedback-bar').textContent='Could not hear you. Check mic permissions.';
+    document.getElementById('feedback-bar').className='feedback-bar fb-bad';
+    stopRepeatListen();
+  };
+  rc.onend=()=>stopRepeatListen();
+  rc.start();
+  isListening=true;
+  document.getElementById('repeat-btn').classList.add('listening');
+  document.getElementById('repeat-btn').textContent='🔴 Listening…';
+  document.getElementById('feedback-bar').textContent='Speak now…';
+  document.getElementById('feedback-bar').className='feedback-bar fb-neutral';
+}
+function stopRepeatListen(){
+  isListening=false;
+  document.getElementById('repeat-btn').classList.remove('listening');
+  document.getElementById('repeat-btn').textContent='🎤 Say it';
+}
+
+// ===================== STATS =====================
+function updateStats(){
+  const total=learned.hira.size+learned.kata.size+learned.kanji.size;
+  document.getElementById('h-learned').textContent=total;
+  document.getElementById('stat-mastered').textContent=total;
+  const hp=Math.round(learned.hira.size/46*100);
+  const kp=Math.round(learned.kata.size/46*100);
+  const n5=Object.values(KANJI.N5||[]).length;
+  const n4=Object.values(KANJI.N4||[]).length;
+  const adv=(KANJI.N3||[]).length+(KANJI.N2||[]).length+(KANJI.N1||[]).length;
+  const n5l=[...learned.kanji].filter(c=>KANJI.N5.find(x=>x[0]===c)).length;
+  const n4l=[...learned.kanji].filter(c=>KANJI.N4.find(x=>x[0]===c)).length;
+  const advl=[...learned.kanji].filter(c=>[...KANJI.N3,...KANJI.N2,...KANJI.N1].find(x=>x[0]===c)).length;
+  ['hira','kata'].forEach(t=>{document.getElementById('pg-'+t).style.width=(t==='hira'?hp:kp)+'%';document.getElementById('pg-'+t+'-p').textContent=(t==='hira'?hp:kp)+'%';});
+  document.getElementById('pg-n5').style.width=Math.round(n5l/n5*100)+'%';document.getElementById('pg-n5-p').textContent=Math.round(n5l/n5*100)+'%';
+  document.getElementById('pg-n4').style.width=Math.round(n4l/n4*100)+'%';document.getElementById('pg-n4-p').textContent=Math.round(n4l/n4*100)+'%';
+  document.getElementById('pg-adv').style.width=Math.round(advl/adv*100)+'%';document.getElementById('pg-adv-p').textContent=Math.round(advl/adv*100)+'%';
+  if(qTotal>0){const a=Math.round(qScore/qTotal*100);document.getElementById('h-acc').textContent=a+'%';document.getElementById('stat-acc').textContent=a+'%';document.getElementById('stat-quizzed').textContent=qTotal+' questions answered';}
+}
+
+// ===================== INIT =====================
+buildCharGrid(hiragana,'hira-grid','hira');
+buildCharGrid(katakana,'kata-grid','kata');
+showKanjiLevel('N5',document.querySelector('.level-tab[data-lv="N5"]'));
+buildPhrases();
+buildNumbers();
+buildBotQuick();
+buildPracDeck();
+updateStats();
+setTimeout(initCanvas,100);
+</script>
+</body>
+</html>
